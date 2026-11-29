@@ -120,6 +120,16 @@ guardrails check .       # text, --format json, --format sarif or --format githu
 echo "Our new offer" | guardrails check --stdin-filename draft.md -   # check text before it is a file
 ```
 
+Adopting the rules on a large existing site? Record today's findings once, then fail only on new ones:
+
+```bash
+guardrails check . --write-baseline guardrails-baseline.json   # commit this file
+guardrails check . --baseline guardrails-baseline.json         # old findings hidden, new ones fail
+```
+
+The baseline matches findings by file, rule and matched text, not by line, so edits that move text do not bring
+old findings back. Delete entries as you fix them.
+
 > [!TIP]
 > Run `guardrails explain GR-EU-002` for the rationale, the fix and the primary source of any rule, right in the
 > terminal.
@@ -300,7 +310,6 @@ How the rules were built and how we know they work. The full write-up is in
 ## Roadmap
 
 - Publish to PyPI so `pipx install agency-guardrails` works without a git URL.
-- A `--baseline` file, so a large existing site can adopt the rules without fixing every old page first.
 - Autofix for the mechanical findings (banned characters, `rel="noopener"`, VAT-inclusive figures).
 - Phrase lists for more EU languages in the `eu-marketing` pack, starting with Greek , German and French.
 - A `--changed` mode that checks only the lines a pull request touches.
