@@ -246,7 +246,7 @@ Or in one step from a terminal: `claude plugin install agency-guardrails --marke
 
 ```yaml
 - uses: actions/checkout@v7
-- uses: growthofinfluence/agency-guardrails@v0.1.0
+- uses: growthofinfluence/agency-guardrails@v0.2.0
   with:
     paths: content site
     upload-sarif: "true"   # needs permissions: security-events: write

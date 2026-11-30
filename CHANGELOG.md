@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-11-30
+
 ### Added
 
 - `guardrails check --write-baseline FILE` records the current findings, and `--baseline FILE` hides them so a
@@ -48,5 +50,6 @@ First public release.
 - pre-commit hook definition.
 - Sample site in `examples/site/` with a bad and a fixed version, used by the README demo and CI.
 
-[Unreleased]: https://github.com/growthofinfluence/agency-guardrails/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/growthofinfluence/agency-guardrails/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/growthofinfluence/agency-guardrails/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/growthofinfluence/agency-guardrails/releases/tag/v0.1.0
