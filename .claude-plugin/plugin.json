@@ -1,7 +1,7 @@
 {
   "name": "agency-guardrails",
   "displayName": "Agency Guardrails",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Business, legal and house-style guardrails for agents that write and ship marketing content: blocks risky deploys and secrets before they happen, lints every file an agent writes.",
   "author": {
     "name": "Chris Fountoulis",
