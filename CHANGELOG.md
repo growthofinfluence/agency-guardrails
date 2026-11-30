@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `guardrails check --write-baseline FILE` records the current findings, and `--baseline FILE` hides them so a
+  large existing site can adopt the rules and fail only on new findings. Findings match by path, rule and matched
+  text, not by line, and repeats are counted.
+
 ### Changed
 
 - Every repository URL, badge, install command, action reference and citation now points at `growthofinfluence/agency-guardrails`.

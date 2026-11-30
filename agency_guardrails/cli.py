@@ -7,7 +7,7 @@ import os
 import sys
 from typing import List, Optional
 
-from agency_guardrails import __version__, catalog, output, registry
+from agency_guardrails import __version__, baseline, catalog, output, registry
 from agency_guardrails.config import FAIL_ON, ConfigError, load
 from agency_guardrails.engine import Result, check_paths, check_text, failed
 from agency_guardrails.redact import redact
@@ -58,6 +58,19 @@ def cmd_check(args: argparse.Namespace) -> int:
             sys.stderr.write("guardrails: no such file or directory: %s\n" % exc)
             return EXIT_USAGE
     findings = result.findings
+    if args.write_baseline:
+        _write(args.write_baseline, baseline.render(findings))
+        sys.stderr.write("guardrails: wrote %d finding(s) to %s\n" % (len(findings), args.write_baseline))
+        return EXIT_OK
+    if args.baseline:
+        try:
+            known = baseline.load(args.baseline)
+        except baseline.BaselineError as exc:
+            sys.stderr.write("guardrails: %s\n" % exc)
+            return EXIT_USAGE
+        findings, hidden = baseline.filter_new(findings, known)
+        if hidden:
+            sys.stderr.write("guardrails: %d finding(s) hidden by the baseline %s\n" % (hidden, args.baseline))
     rules = cfg.enabled_rules()
     if args.format == "sarif":
         _write(args.output, output.render_sarif(findings, rules))
@@ -157,6 +170,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--sarif-file", help="also write a SARIF report to this file")
     p.add_argument("--fail-on", choices=FAIL_ON, help="lowest severity that fails the run (default: config, else error)")
     p.add_argument("--pack", action="append", help="only run this pack (repeatable)")
+    base = p.add_mutually_exclusive_group()
+    base.add_argument("--baseline", metavar="FILE", help="hide findings recorded in this baseline file; report only new ones")
+    base.add_argument("--write-baseline", metavar="FILE", help="record every current finding in FILE and exit 0")
     color = p.add_mutually_exclusive_group()
     color.add_argument("--color", dest="color", action="store_true", default=None)
     color.add_argument("--no-color", dest="color", action="store_false")
