@@ -1,7 +1,6 @@
 import unittest
 
 from agency_guardrails.rules.eu_marketing import find_prices, format_amount, parse_amount
-
 from tests.helpers import run_rule, temp_tree
 
 EUR = "\N{EURO SIGN}"

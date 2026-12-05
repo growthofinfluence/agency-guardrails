@@ -45,3 +45,12 @@ packages = ["agency_guardrails", "agency_guardrails.rules"]
 
 [tool.setuptools.dynamic]
 version = { attr = "agency_guardrails.__version__" }
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+extend-exclude = ["examples/site"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+ignore = ["E501", "B007", "B904"]

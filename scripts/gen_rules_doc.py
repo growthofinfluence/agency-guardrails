@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Generate docs/rules.md from the rule registry.
+"""Generate docs/rules.md and the README rules table from the rule registry.
 
-    python scripts/gen_rules_doc.py           # rewrite docs/rules.md
-    python scripts/gen_rules_doc.py --check   # exit 1 if docs/rules.md is stale (used in CI)
+    python scripts/gen_rules_doc.py           # rewrite docs/rules.md and the README table
+    python scripts/gen_rules_doc.py --check   # exit 1 if either is stale (used in CI)
 """
 
 import argparse
@@ -12,9 +12,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from agency_guardrails.catalog import all_rules_markdown  # noqa: E402
+from agency_guardrails.catalog import all_rules_markdown, sync_readme  # noqa: E402
 
 TARGET = ROOT / "docs" / "rules.md"
+README = ROOT / "README.md"
 
 
 def main() -> int:
@@ -23,14 +24,17 @@ def main() -> int:
     args = parser.parse_args()
     fresh = all_rules_markdown()
     current = TARGET.read_text(encoding="utf-8") if TARGET.exists() else ""
+    readme = README.read_text(encoding="utf-8")
+    readme_fresh = sync_readme(readme)
     if args.check:
-        if current != fresh:
-            sys.stderr.write("docs/rules.md is out of date: run python scripts/gen_rules_doc.py\n")
+        if current != fresh or readme != readme_fresh:
+            sys.stderr.write("docs/rules.md or the README rules table is out of date: run python scripts/gen_rules_doc.py\n")
             return 1
-        print("docs/rules.md is up to date")
+        print("docs/rules.md and the README rules table are up to date")
         return 0
     TARGET.write_text(fresh, encoding="utf-8")
-    print("wrote %s" % TARGET.relative_to(ROOT))
+    README.write_text(readme_fresh, encoding="utf-8")
+    print("wrote %s and %s" % (TARGET.relative_to(ROOT), README.relative_to(ROOT)))
     return 0
 
 

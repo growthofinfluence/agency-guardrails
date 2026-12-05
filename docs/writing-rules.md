@@ -3,7 +3,7 @@
 [Back to README](../README.md)
 
 Every rule is a small Python class. Built-in rules live in `agency_guardrails/rules/`; your own rules can live in
-any module and load through `plugins` in `guardrails.toml`. Both kinds get the same config validation , inline and
+any module and load through `plugins` in `guardrails.toml`. Both kinds get the same config validation, inline and
 path ignores, severity overrides, output formats, Claude Code hooks and GitHub Action support.
 
 > [!IMPORTANT]
@@ -17,6 +17,7 @@ path ignores, severity overrides, output formats, Claude Code hooks and GitHub A
 - [What a rule can read](#what-a-rule-can-read)
 - [Action rules](#action-rules)
 - [Testing a rule](#testing-a-rule)
+- [How to add a rule](#how-to-add-a-rule)
 - [Contributing a built-in rule](#contributing-a-built-in-rule)
 
 ## Anatomy of a content rule
@@ -60,7 +61,7 @@ product = "SourDough Pro"
 ```
 
 > [!NOTE]
-> `@register` validates the class when the module is imported : a rule without a title, rationale, an https
+> `@register` validates the class when the module is imported: a rule without a title, rationale, an https
 > citation or a well-formed id fails loudly instead of shipping undocumented.
 
 ## What a rule can read
@@ -110,6 +111,53 @@ def test_flags_wrong_case():
 > [!WARNING]
 > Test strings that look like credentials must be built at runtime (see `tests/fakes.py`), so the repository never
 > contains a literal that secret scanners flag.
+
+## How to add a rule
+
+A worked, checked path from nothing to a rule that runs. The steps below were run end to end with a throwaway
+rule (`GR-STY-099`, flags the word "zorp") and then removed again.
+
+1. **Pick the module.** Content rules for a pack live in `agency_guardrails/rules/<pack>.py`. Add a class to
+   that file, decorated with `@register`, using the id pattern `GR-<2 to 4 letters>-<3 digits>`:
+
+   ```python
+   @register
+   class Zorp(Rule):
+       id = "GR-STY-099"
+       title = "Throwaway rule"
+       pack = "house-style"
+       severity = WARN
+       rationale = "Why this matters, in one or two sentences."
+       fix = "What to do instead."
+       citation = "https://developers.google.com/style/word-list"
+
+       def check(self, doc, ctx):
+           for m in re.finditer(r"\bzorp\b", doc.text):
+               yield self.finding(doc, m.start(), "'zorp' found")
+   ```
+
+2. **Run it.** Use the module form so you test your working tree, not an installed copy:
+
+   ```bash
+   printf 'We sell zorp today.\n' > /tmp/z.md
+   python -m agency_guardrails check /tmp/z.md      # 1:9  warn  GR-STY-099  'zorp' found
+   python -m agency_guardrails explain GR-STY-099   # rationale, fix and source
+   ```
+
+3. **Test it** in `tests/test_<pack>.py` with a positive and a negative case:
+
+   ```python
+   found = run_rule("GR-STY-099", "a\nzorp\n")
+   assert [f.line for f in found] == [2]
+   ```
+
+4. **Regenerate the docs.** `python scripts/gen_rules_doc.py` adds the rule to `docs/rules.md` and to the README
+   table; CI runs `--check` and fails if you forget.
+5. **Run the full gate:** `python -m unittest discover -s tests -t .`, `ruff check .` and `guardrails check .`.
+6. **Add a CHANGELOG line** under Unreleased.
+
+Not contributing upstream? Put the class in your own module and load it with `plugins = ["my_rules.py"]`
+instead, as in [`examples/custom-rule/`](../examples/custom-rule/).
 
 ## Contributing a built-in rule
 
