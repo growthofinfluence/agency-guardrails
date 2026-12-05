@@ -12,6 +12,18 @@ All notable changes to this project are documented here. The format follows
   `docs/rules.md`, and `--check` (CI) fails if either is stale. A test covers it.
 - Install section states the Python requirement and the pre-commit hook has a copy-ready snippet.
 
+- README landing page: AEO answer first, new banner and flow diagram (`docs/assets/`, self contained SVG, system
+  fonts), a real sample run on `examples/site/bad`, FAQ, troubleshooting and the open source family section.
+- `docs/assets/social-preview.png` (1280x640) for the repository social preview.
+- `docs/README.md` index, `docs/REPO-METADATA.md` (recommended description, homepage and topics) and a step by
+  step "How to add a rule" guide in `docs/writing-rules.md`.
+- Ruff configuration (`[tool.ruff]` in `pyproject.toml`) and a lint job in CI. Docstrings on the public CLI,
+  engine, registry, output and hook functions.
+
+### Removed
+
+- `.github/assets/hero.svg`, replaced by the lighter `docs/assets/banner.svg` (the old file embedded a font).
+
 ### Fixed
 
 - Documentation copy edit: stray spaces before commas and colons, and two typos ("wirtes").
