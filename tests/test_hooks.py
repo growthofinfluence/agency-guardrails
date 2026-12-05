@@ -5,7 +5,6 @@ import subprocess
 import unittest
 
 from agency_guardrails import hooks
-
 from tests import fakes
 from tests.helpers import temp_tree
 

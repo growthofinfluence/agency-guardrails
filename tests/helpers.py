@@ -17,7 +17,7 @@ def make_config(data=None, root="."):
 
 def run_rule(rule_id, text, path="page.md", options=None, root="."):
     """Run one rule on text and return its findings."""
-    rule = registry.get(rule_id)
+    registry.get(rule_id)  # fails fast on an unknown rule id
     data = {"guardrails": {"enable": [rule_id], "packs": []}}
     if options:
         data["rules"] = {rule_id: options}

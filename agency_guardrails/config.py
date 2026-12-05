@@ -13,8 +13,7 @@ from fnmatch import fnmatchcase
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional
 
-from agency_guardrails import _toml
-from agency_guardrails import registry
+from agency_guardrails import _toml, registry
 from agency_guardrails.model import SEVERITIES
 
 CONFIG_NAMES = ("guardrails.toml", ".guardrails.toml", "guardrails.json")

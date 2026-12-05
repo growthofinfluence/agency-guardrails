@@ -20,6 +20,7 @@ def _c(name: str, text: str, color: bool) -> str:
 
 
 def summary_line(findings: List[Finding], files_checked: Optional[int] = None) -> str:
+    """Return the one line total shown after the findings."""
     errors = sum(1 for f in findings if f.severity == ERROR)
     warns = len(findings) - errors
     parts = []
@@ -31,6 +32,7 @@ def summary_line(findings: List[Finding], files_checked: Optional[int] = None) -
 
 
 def render_text(findings: List[Finding], files_checked: Optional[int] = None, color: bool = False) -> str:
+    """Render findings as plain text, one per line, grouped by file."""
     lines = []
     current = None
     for f in findings:
@@ -48,6 +50,7 @@ def render_text(findings: List[Finding], files_checked: Optional[int] = None, co
 
 
 def render_json(findings: List[Finding], files_checked: Optional[int] = None) -> str:
+    """Render findings as a JSON document."""
     errors = sum(1 for f in findings if f.severity == ERROR)
     data = {
         "version": __version__,
@@ -79,6 +82,7 @@ def _sarif_rule(rule: Rule) -> Dict[str, Any]:
 
 
 def render_sarif(findings: List[Finding], rules: Optional[Iterable[Rule]] = None) -> str:
+    """Render findings as SARIF 2.1.0 for code scanning."""
     rule_list = list(rules) if rules is not None else registry.all_rules()
     seen = {r.id for r in rule_list}
     for f in findings:  # make sure every referenced rule is described

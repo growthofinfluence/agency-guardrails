@@ -35,6 +35,7 @@ def _write(path: Optional[str], text: str) -> None:
 
 
 def cmd_check(args: argparse.Namespace) -> int:
+    """Run the content rules on files or stdin and print the findings."""
     paths = args.paths or ["."]
     try:
         cfg = load(args.config, start="." if paths == ["-"] else paths[0])
@@ -87,6 +88,7 @@ def cmd_check(args: argparse.Namespace) -> int:
 
 
 def cmd_rules(args: argparse.Namespace) -> int:
+    """List every registered rule."""
     rules = registry.all_rules()
     if args.pack:
         rules = [r for r in rules if r.pack in args.pack]
@@ -100,6 +102,7 @@ def cmd_rules(args: argparse.Namespace) -> int:
 
 
 def cmd_explain(args: argparse.Namespace) -> int:
+    """Print the rationale, fix and source of one rule."""
     try:
         rule = registry.get(args.rule_id)
     except KeyError:
@@ -110,6 +113,7 @@ def cmd_explain(args: argparse.Namespace) -> int:
 
 
 def cmd_init(args: argparse.Namespace) -> int:
+    """Write a commented starter guardrails.toml and consent registry."""
     target = os.path.join(args.dir, "guardrails.toml")
     if os.path.exists(target) and not args.force:
         sys.stderr.write("guardrails: %s already exists (use --force to overwrite)\n" % target)
@@ -131,6 +135,7 @@ def cmd_init(args: argparse.Namespace) -> int:
 
 
 def cmd_redact(args: argparse.Namespace) -> int:
+    """Replace credentials in the input with redaction markers."""
     text = sys.stdin.read()
     clean, hits = redact(text, generic=not args.no_generic)
     sys.stdout.write(clean)
@@ -146,12 +151,14 @@ def cmd_redact(args: argparse.Namespace) -> int:
 
 
 def cmd_hook(args: argparse.Namespace) -> int:
+    """Run one Claude Code hook event from stdin."""
     from agency_guardrails import hooks
 
     return hooks.run(args.event, sys.stdin, sys.stdout, sys.stderr, config_path=args.config)
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Build the argparse parser for every subcommand."""
     parser = argparse.ArgumentParser(
         prog="guardrails",
         description="Lint your marketing like you lint your code: business, legal and house-style rules "
@@ -207,6 +214,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: Optional[List[str]] = None) -> int:
+    """Entry point of the guardrails command; returns the exit code."""
     parser = build_parser()
     args = parser.parse_args(argv)
     if not getattr(args, "func", None):
