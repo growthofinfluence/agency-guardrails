@@ -6,7 +6,6 @@ from collections import Counter
 
 from agency_guardrails import baseline
 from agency_guardrails.model import Finding
-
 from tests.helpers import temp_tree
 from tests.test_cli import CONFIG, EM, run
 

@@ -38,11 +38,13 @@ def _load() -> None:
 
 
 def all_rules() -> List[Rule]:
+    """Return every registered rule, sorted by id."""
     _load()
     return [_RULES[k] for k in sorted(_RULES)]
 
 
 def get(rule_id: str) -> Rule:
+    """Return the rule with this id or raise KeyError."""
     _load()
     try:
         return _RULES[rule_id.upper()]
@@ -51,8 +53,10 @@ def get(rule_id: str) -> Rule:
 
 
 def packs() -> List[str]:
+    """Return the names of all rule packs."""
     return sorted({r.pack for r in all_rules()})
 
 
 def rules_in_pack(pack: str) -> List[Rule]:
+    """Return the rules that belong to a pack."""
     return [r for r in all_rules() if r.pack == pack]
