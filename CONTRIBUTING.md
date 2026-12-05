@@ -2,7 +2,7 @@
 
 [Back to README](README.md)
 
-Thanks for helping make agency content safer to ship. Bug reports, false positives , new rules and better
+Thanks for helping make agency content safer to ship. Bug reports, false positives, new rules and better
 citations are all welcome.
 
 **On this page:** [Development setup](#development-setup) · [Before you open a pull request](#before-you-open-a-pull-request) ·
