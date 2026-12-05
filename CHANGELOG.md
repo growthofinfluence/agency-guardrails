@@ -6,6 +6,16 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- README "All rules" table generated from the rule registry. `scripts/gen_rules_doc.py` now refreshes it next to
+  `docs/rules.md`, and `--check` (CI) fails if either is stale. A test covers it.
+- Install section states the Python requirement and the pre-commit hook has a copy-ready snippet.
+
+### Fixed
+
+- Documentation copy edit: stray spaces before commas and colons, and two typos ("wirtes").
+
 ## [0.2.0] - 2026-11-30
 
 ### Added
