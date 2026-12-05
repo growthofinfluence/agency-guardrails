@@ -1,12 +1,13 @@
 <p align="center">
-  <img src=".github/assets/hero.svg" alt="agency-guardrails: lint your marketing like your code. Claude Code hooks, a CLI and a GitHub Action that stop AI agents from shipping legal, SEO and house-style mistakes." width="100%">
+  <img src="docs/assets/banner.svg" alt="agency-guardrails: lint your marketing like you lint your code. Claude Code hooks, a CLI and a GitHub Action." width="100%">
 </p>
 
 <h3 align="center">Lint your marketing like you lint your code.</h3>
 
 <p align="center">
-  Claude Code hooks, a CLI and a GitHub Action that stop AI agents from shipping the business, legal and
-  house-style mistakes code linters never look at.
+  <b>agency-guardrails</b> is a free, open source linter that checks what AI agents write and run against business,
+  legal, SEO and house style rules. It works as Claude Code hooks, a CLI and a GitHub Action, has zero dependencies,
+  and stops conditional "free" claims, prices without VAT, leaked secrets and direct production deploys before they ship.
 </p>
 
 <p align="center">
@@ -21,7 +22,7 @@
 </p>
 
 <p align="center">
-  <a href="#30-second-quickstart">Quickstart</a> ·
+  <a href="#60-second-quick-start">Quick start</a> ·
   <a href="#features">Rules</a> ·
   <a href="#claude-code">Claude Code</a> ·
   <a href="#github-action">GitHub Action</a> ·
@@ -30,10 +31,10 @@
   <a href="docs/rules.md">Rule reference</a>
 </p>
 
-A conditional "free" offer. A price with no VAT-inclusive figure. A client named without consent. A secret in a
-draft. A hotfix pushed straight to the production server. agency-guardrails catches each of these before it
-ships, whether the author is an AI agent or a person. Built by [Chris Fountoulis](https://chrisfountoulis.com) at
-[Growth Of Influence](https://growthofinfluence.com), where it runs on the agency's own content and site code.
+Built by [Chris Fountoulis](https://chrisfountoulis.com) at [Growth Of Influence](https://growthofinfluence.com),
+where it runs on the agency's own content and site code. A conditional "free" offer, a price with no VAT-inclusive
+figure, a client named without consent, a secret in a draft, a hotfix pushed straight to the production server:
+it catches each of these whether the author is an AI agent or a person.
 
 > [!WARNING]
 > **Not legal advice.** agency-guardrails is engineering tooling. Its rules are heuristics that make an agent, and
@@ -43,16 +44,19 @@ ships, whether the author is an AI agent or a person. Built by [Chris Fountoulis
 ## Contents
 
 - [Demo](#demo)
-- [30-second quickstart](#30-second-quickstart)
+- [60-second quick start](#60-second-quick-start)
 - [Why this exists](#why-this-exists)
 - [Features](#features)
 - [How it works](#how-it-works)
 - [Claude Code](#claude-code)
 - [GitHub Action](#github-action)
 - [Configuration](#configuration)
+- [FAQ](#faq)
+- [Troubleshooting](#troubleshooting)
 - [Methodology](#methodology)
 - [Roadmap](#roadmap)
 - [Learn more and references](#learn-more-and-references)
+- [Part of the Growth Of Influence open source family](#part-of-the-growth-of-influence-open-source-family)
 - [Contributing](#contributing)
 - [License](#license)
 - [About](#about)
@@ -63,10 +67,7 @@ ships, whether the author is an AI agent or a person. Built by [Chris Fountoulis
   <img src=".github/assets/demo.svg" alt="Terminal recording: guardrails check on a sample bakery page prints 9 errors and 6 warnings, including a conditional free claim, a price without VAT, an uptime promise and an em dash." width="100%">
 </p>
 
-<details open>
-<summary><b>Plain-text output</b></summary>
-
-This is the real output of `guardrails check examples/site/bad/bakery-website-speed.html`:
+Real output of `guardrails check examples/site/bad` (exit code 1, the sample site is wrong on purpose):
 
 ```text
 examples/site/bad/bakery-website-speed.html
@@ -86,10 +87,20 @@ examples/site/bad/bakery-website-speed.html
   25:15    warn   GR-SEO-005  Link to https://web.dev/articles/vitals opens a new tab without rel="noopener"
   27:3     warn   GR-SEO-003  FAQ section 'FAQ' has no FAQPage JSON-LD
 
-1 file checked, 9 errors, 6 warnings
-```
+examples/site/bad/care-plans.md
+  2:1      warn   GR-SEO-002  Focus keyword 'website care plan' is missing from the title
+  3:1      warn   GR-SEO-002  Focus keyword 'website care plan' is missing from the meta description
+  7:1      warn   GR-SEO-002  Focus keyword 'website care plan' is missing from the H1
+  9:1      warn   GR-SEO-001  Opening paragraph starts with filler ('have you ever'): lead with the answer
+  9:1      warn   GR-SEO-001  Opening sentence is a question: answer it instead
+  9:1      warn   GR-SEO-001  Opening paragraph is only 11 words: too thin to stand alone as the answer
+  9:1      warn   GR-SEO-002  Focus keyword 'website care plan' is missing from the first paragraph
+  11:25    warn   GR-STY-002  Banned phrase 'game-changer': use 'a plain description of what it does'
+  11:70    error  GR-EU-002   Price 49 EUR has no VAT-inclusive figure next to it; at 24% VAT show 60.76 EUR incl. VAT
+  13:1     error  GR-SEO-004  Image /images/care-plan-dashboard.png has no alt text
 
-</details>
+2 files checked, 11 errors, 14 warnings
+```
 
 Inside Claude Code the same findings reach the agent the moment it writes the file, and a risky command never runs:
 
@@ -103,12 +114,13 @@ Inside Claude Code the same findings reach the agent the moment it writes the fi
 }
 ```
 
-## 30-second quickstart
+## 60-second quick start
 
-Install in three steps (Python 3.9 or newer, no other dependencies):
+Python 3.9 or newer, no other dependencies. Every command below was run as written.
 
 ```bash
 pipx install git+https://github.com/growthofinfluence/agency-guardrails   # or: pip install git+https://github.com/growthofinfluence/agency-guardrails
+guardrails --version                    # guardrails 0.2.0
 git clone https://github.com/growthofinfluence/agency-guardrails && cd agency-guardrails
 guardrails check examples/site/bad      # a page an agent wrote: exits 1 with findings
 guardrails check examples/site/fixed    # the same page, fixed: exits 0
@@ -214,6 +226,13 @@ This table is generated from the rule registry, so it cannot drift from the code
 
 ## How it works
 
+<p align="center">
+  <img src="docs/assets/flow.svg" alt="Diagram: one guardrails.toml feeds one rule engine that runs as Claude Code hooks, the guardrails CLI and the GitHub Action." width="100%">
+</p>
+
+<details>
+<summary><b>Step by step inside a Claude Code session</b></summary>
+
 ```mermaid
 %%{init: {'theme':'base','themeVariables':{'primaryColor':'#0D1B4B','primaryTextColor':'#ffffff','primaryBorderColor':'#F5A623','lineColor':'#F5A623','secondaryColor':'#FFF4E0','tertiaryColor':'#ffffff'}}}%%
 flowchart LR
@@ -228,6 +247,8 @@ flowchart LR
     F --> G[GitHub Action<br/>annotations + SARIF]
     G --> H[Human review and merge]
 ```
+
+</details>
 
 One engine, one config, four entry points: the CLI, the three Claude Code hooks, the GitHub Action and a
 pre-commit hook. A rule written once runs in all of them.
@@ -332,6 +353,48 @@ severity = "warn"
 The config is discovered by walking up from the first path checked (`guardrails.toml`, `.guardrails.toml` or
 `guardrails.json`).
 
+## FAQ
+
+### What is agency-guardrails?
+
+A zero dependency Python tool that lints the content and the actions of AI agents against business, legal, SEO
+and house style rules. It runs as Claude Code hooks, a CLI, a pre-commit hook and a GitHub Action.
+
+### Is it legal advice?
+
+No. The rules are heuristics with a primary source each, meant to make an agent and then a person stop and look.
+A clean run means no rule matched, not that copy is compliant.
+
+### Do I need Claude Code to use it?
+
+No. The CLI, the pre-commit hook and the GitHub Action work on any Markdown, HTML or text files. The hooks are
+the extra layer that reaches an agent while it works.
+
+### Can I add my own rules?
+
+Yes. A rule is a small Python class loaded with `plugins` in `guardrails.toml`. See
+[writing rules](docs/writing-rules.md) and the step by step [how to add a rule](docs/writing-rules.md#how-to-add-a-rule).
+
+### Does it send my content anywhere?
+
+No. It runs locally, uses only the standard library and makes no network calls.
+
+### How do I silence one finding?
+
+Add `guardrails-ignore: GR-XXX reason` on the line, a `[[guardrails.ignore]]` path entry in the config, or
+`guardrails-ignore-file: GR-XXX` in the file. Prefer fixing the text.
+
+## Troubleshooting
+
+| Symptom | Fix |
+| --- | --- |
+| `guardrails: command not found` | Install with `pipx install git+https://github.com/growthofinfluence/agency-guardrails` and make sure the pipx bin directory is on your PATH, or run `python3 -m agency_guardrails` |
+| The config is rejected with a list of valid keys | A key, pack or rule id is misspelled. This is on purpose: use `guardrails rules` for the valid ids |
+| A finding you accept keeps failing CI | Use `--baseline` to record it, or an ignore with a reason. Do not lower `fail_on` for the whole repo |
+| The sample `bad` site fails inside this repo's own check | It is excluded in `guardrails.toml` because it is wrong on purpose |
+| A Claude Code hook seems silent | Hooks fail open on their own errors and print them in the transcript. Run `guardrails hook stop` by hand and read [docs/claude-code.md](docs/claude-code.md) |
+| `docs/rules.md` or the README rules table is stale in CI | Run `python scripts/gen_rules_doc.py` and commit the result |
+
 ## Methodology
 
 How the rules were built and how we know they work. The full write-up is in
@@ -376,6 +439,16 @@ How the rules were built and how we know they work. The full write-up is in
 
 **Cite it:** see [CITATION.cff](CITATION.cff), or use GitHub's "Cite this repository" button.
 **More open source:** [github.com/growthofinfluence](https://github.com/growthofinfluence)
+
+## Part of the Growth Of Influence open source family
+
+| Project | What it does |
+| --- | --- |
+| [agency-guardrails](https://github.com/growthofinfluence/agency-guardrails) | This repository: stops agents from shipping legal, SEO and house style mistakes |
+| [agency-os](https://github.com/growthofinfluence/agency-os) | A shared company vault for Claude Code, so every session starts knowing the company |
+| [ai-search-market-map](https://github.com/growthofinfluence/ai-search-market-map) | The data behind our AI search optimization market map (publishing soon) |
+
+All of it lives in the [growthofinfluence GitHub organization](https://github.com/growthofinfluence).
 
 ## Contributing
 

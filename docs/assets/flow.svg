@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-labelledby="t d">
+  <title id="t">How agency guardrails works</title>
+  <desc id="d">One rule engine and one config file feed three entry points: Claude Code hooks, the guardrails CLI and the GitHub Action. Hooks stop an agent mid task, the CLI checks files locally, and the Action annotates pull requests.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#F5A623"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="380" rx="20" fill="#0D1B4B"/>
+  <g font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">
+    <text x="600" y="48" font-size="22" font-weight="700" fill="#F5A623" letter-spacing="2">ONE ENGINE, THREE WAYS TO RUN IT</text>
+
+    <rect x="40" y="130" width="230" height="120" rx="14" fill="#16296b" stroke="#F5A623" stroke-width="2"/>
+    <text x="155" y="180" font-size="24" font-weight="700" fill="#ffffff">guardrails.toml</text>
+    <text x="155" y="212" font-size="16" fill="#aab4d8">packs, options, ignores</text>
+
+    <rect x="370" y="130" width="230" height="120" rx="14" fill="#F5A623"/>
+    <text x="485" y="180" font-size="26" font-weight="800" fill="#0D1B4B">Rule engine</text>
+    <text x="485" y="212" font-size="16" fill="#0D1B4B">17 rules, 5 packs</text>
+
+    <rect x="760" y="70" width="400" height="76" rx="14" fill="#16296b" stroke="#F5A623" stroke-width="2"/>
+    <text x="960" y="102" font-size="20" font-weight="700" fill="#ffffff">Claude Code hooks</text>
+    <text x="960" y="128" font-size="15" fill="#aab4d8">PreToolUse, PostToolUse, Stop</text>
+
+    <rect x="760" y="152" width="400" height="76" rx="14" fill="#16296b" stroke="#F5A623" stroke-width="2"/>
+    <text x="960" y="184" font-size="20" font-weight="700" fill="#ffffff">guardrails CLI</text>
+    <text x="960" y="210" font-size="15" fill="#aab4d8">text, JSON, SARIF, pre commit</text>
+
+    <rect x="760" y="234" width="400" height="76" rx="14" fill="#16296b" stroke="#F5A623" stroke-width="2"/>
+    <text x="960" y="266" font-size="20" font-weight="700" fill="#ffffff">GitHub Action</text>
+    <text x="960" y="292" font-size="15" fill="#aab4d8">annotations, job summary, SARIF</text>
+
+    <text x="600" y="352" font-size="16" fill="#aab4d8">An agent is stopped mid task, a person is told at commit time, a pull request is annotated at review time.</text>
+  </g>
+  <path d="M270 190 H366" stroke="#F5A623" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M600 175 C680 175 680 108 756 108" fill="none" stroke="#F5A623" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M600 190 H756" stroke="#F5A623" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M600 205 C680 205 680 272 756 272" fill="none" stroke="#F5A623" stroke-width="3" marker-end="url(#a)"/>
+</svg>
