@@ -4,7 +4,6 @@ import json
 import unittest
 
 from agency_guardrails import cli
-
 from tests.helpers import temp_tree
 
 EM = "\N{EM DASH}"

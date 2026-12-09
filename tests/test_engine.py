@@ -5,7 +5,6 @@ from agency_guardrails.config import from_dict
 from agency_guardrails.document import Document
 from agency_guardrails.engine import InlineIgnores, check_document, check_paths, discover, failed
 from agency_guardrails.model import ERROR, WARN, Finding, Rule
-
 from tests.helpers import temp_tree
 
 

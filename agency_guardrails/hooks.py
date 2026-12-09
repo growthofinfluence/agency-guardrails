@@ -65,6 +65,7 @@ def _in_scope(path: str, cfg: Config) -> bool:
 
 
 def pre_tool_use(data: Dict[str, Any], cfg: Config, stdout: IO[str]) -> int:
+    """Deny a tool call that breaks an action rule or writes a secret."""
     tool = str(data.get("tool_name") or "")
     tool_input = data.get("tool_input") or {}
     cwd = str(data.get("cwd") or os.getcwd())
@@ -99,6 +100,7 @@ def pre_tool_use(data: Dict[str, Any], cfg: Config, stdout: IO[str]) -> int:
 
 
 def post_tool_use(data: Dict[str, Any], cfg: Config, stdout: IO[str]) -> int:
+    """Lint the file a tool call just wrote and report findings to the agent."""
     tool = str(data.get("tool_name") or "")
     if tool not in FILE_TOOLS or not cfg.hook_option("post_write", True):
         return 0
@@ -165,6 +167,7 @@ def changed_files(cwd: str) -> Optional[List[str]]:
 
 
 def stop(data: Dict[str, Any], cfg: Config, stdout: IO[str]) -> int:
+    """Block the end of a turn while changed files still have errors."""
     if data.get("stop_hook_active") or not cfg.hook_option("stop_check", True):
         return 0
     cwd = str(data.get("cwd") or os.getcwd())
@@ -189,6 +192,7 @@ HANDLERS = {"pre-tool-use": pre_tool_use, "post-tool-use": post_tool_use, "stop"
 
 
 def run(event: str, stdin: IO[str], stdout: IO[str], stderr: IO[str], config_path: Optional[str] = None) -> int:
+    """Read a hook payload, dispatch it by event and return the exit code."""
     if event not in HANDLERS:
         stderr.write("agency-guardrails: unknown hook event %r (use one of %s)\n" % (event, ", ".join(EVENTS)))
         return 1
@@ -214,6 +218,7 @@ def run(event: str, stdin: IO[str], stdout: IO[str], stderr: IO[str], config_pat
 
 
 def main(argv: Optional[List[str]] = None) -> int:
+    """Command line entry for the hook runner."""
     argv = list(sys.argv[1:] if argv is None else argv)
     if not argv:
         sys.stderr.write("usage: guardrails hook {%s}\n" % ",".join(EVENTS))

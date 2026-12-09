@@ -15,7 +15,13 @@ Checks:
 
 Usage: agent_gate.py BASE_REF [--no-hash]
 """
-import hashlib, hmac, os, re, subprocess, sys, unicodedata
+import hashlib
+import hmac
+import os
+import re
+import subprocess
+import sys
+import unicodedata
 
 AUTHOR = "31489251+chris-fountoulis@users.noreply.github.com"
 MAX_ADDED = 1500           # added lines outside data/ per branch

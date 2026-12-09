@@ -75,6 +75,7 @@ def _is_binary(path: Path) -> bool:
 
 
 def display_path(path: str, cwd: Optional[str] = None) -> str:
+    """Return a path relative to cwd when it lies inside it."""
     cwd = os.path.realpath(cwd or os.getcwd())
     try:
         rel = os.path.relpath(os.path.realpath(path), cwd)
@@ -149,6 +150,7 @@ def check_text(text: str, path: str, config: Config) -> List[Finding]:
 
 
 def check_paths(paths: Iterable[str], config: Config, cwd: Optional[str] = None) -> Result:
+    """Check every file under paths and return the combined Result."""
     result = Result()
     result.rules_run = {r.id for r in config.enabled_rules(CONTENT)}
     for path in discover(paths, config):
@@ -177,6 +179,7 @@ def check_action(action: Action, config: Config) -> List[Finding]:
 
 
 def failed(findings: Iterable[Finding], fail_on: str) -> bool:
+    """True when any finding reaches the fail_on severity."""
     if fail_on == "never":
         return False
     levels = {"error"} if fail_on == "error" else {"error", "warn"}

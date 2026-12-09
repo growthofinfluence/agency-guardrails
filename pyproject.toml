@@ -9,7 +9,7 @@ description = "Lint your marketing like you lint your code: guardrails for AI ag
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
-authors = [{ name = "Chris Fountoulis", email = "chris@growthofinfluence.com" }]
+authors = [{ name = "Chris Fountoulis" }]
 keywords = ["claude-code", "hooks", "linter", "marketing", "compliance", "seo", "aeo", "secrets", "github-action"]
 classifiers = [
   "Development Status :: 4 - Beta",
@@ -45,3 +45,12 @@ packages = ["agency_guardrails", "agency_guardrails.rules"]
 
 [tool.setuptools.dynamic]
 version = { attr = "agency_guardrails.__version__" }
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+extend-exclude = ["examples/site"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+ignore = ["E501", "B007", "B904"]

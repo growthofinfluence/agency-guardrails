@@ -2,11 +2,11 @@
 
 [Back to README](README.md)
 
-Thanks for helping make agency content safer to ship. Bug reports, false positives , new rules and better
+Thanks for helping make agency content safer to ship. Bug reports, false positives, new rules and better
 citations are all welcome.
 
 **On this page:** [Development setup](#development-setup) · [Before you open a pull request](#before-you-open-a-pull-request) ·
-[Scope](#scope)
+[Scope](#scope) · [All docs](docs/README.md)
 
 ## Development setup
 
@@ -18,7 +18,7 @@ pip install -e .
 python -m unittest discover -s tests -t .
 ```
 
-There are no runtime dependencies and no test dependencies. Code must run on Python 3.9 to 3.13 using only the
+There are no runtime dependencies and no test dependencies (ruff is only used for linting, installed in CI and by you). Code must run on Python 3.9 to 3.13 using only the
 standard library.
 
 ## Before you open a pull request
@@ -30,11 +30,12 @@ python -m unittest discover -s tests -t .
 python scripts/gen_rules_doc.py --check
 guardrails check examples/site/fixed
 guardrails check .
+pip install ruff && ruff check .      # lint, config in pyproject.toml
 ```
 
 - **New or changed rule:** add positive and negative tests, cite the primary source (the directive, the
   standard or the official documentation, not a blog post) , then regenerate `docs/rules.md` with
-  `python scripts/gen_rules_doc.py`. See [docs/writing-rules.md](docs/writing-rules.md).
+  `python scripts/gen_rules_doc.py`. See [docs/writing-rules.md](docs/writing-rules.md#how-to-add-a-rule) for a step by step guide.
 - **False positive:** the most useful report is the smallest text that triggers it. Add it as a negative test.
 - **Credentials in tests:** build them at runtime from fragments, as `tests/fakes.py` does. Never commit a literal
   token, even a revoked one.

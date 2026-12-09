@@ -2,8 +2,7 @@
   "name": "agency-guardrails",
   "description": "Guardrails for AI agents in a marketing agency: Claude Code hooks that enforce business, legal and house-style rules on content and actions.",
   "owner": {
-    "name": "Chris Fountoulis",
-    "email": "chris@growthofinfluence.com"
+    "name": "Chris Fountoulis"
   },
   "plugins": [
     {

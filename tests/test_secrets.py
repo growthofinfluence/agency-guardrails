@@ -1,7 +1,6 @@
 import unittest
 
 from agency_guardrails import redact
-
 from tests import fakes
 from tests.helpers import run_rule
 
