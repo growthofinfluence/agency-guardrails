@@ -5,7 +5,6 @@
   "description": "Business, legal and house-style guardrails for agents that write and ship marketing content: blocks risky deploys and secrets before they happen, lints every file an agent writes.",
   "author": {
     "name": "Chris Fountoulis",
-    "email": "chris@growthofinfluence.com",
     "url": "https://growthofinfluence.com"
   },
   "homepage": "https://github.com/growthofinfluence/agency-guardrails",

@@ -7,7 +7,7 @@ version before reporting.
 
 ## Reporting a vulnerability
 
-Email **chris@growthofinfluence.com** with the subject line "agency-guardrails security". Please do not open a
+Use the **Report a vulnerability** button on the repository's Security tab (GitHub private vulnerability reporting). Please do not open a
 public issue for a vulnerability.
 
 Include what you found, how to reproduce it and the impact you expect. You will get an acknowledgement within
